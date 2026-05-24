@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DayaMel-SkinCare</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body> 
+
+    <header>
+        <h1>DayaMel-Skincare</h1>
+        <p class="subtitulo">Todo para el cuidado de tu piel</p>
+        <div class="nav-bg">
+            <nav class="navegacion">
+                <a href="index.html">Inicio</a>
+                <a href="productos.html">Productos</a>
+                <a href="nosotros.html">Nosotros</a>
+                <a href="#contacto">Contacto</a>
+                <a href="#" id="ver-carrito" class="nav-carrito"> <img src="iconos/carrito.svg" alt="icono carrito" class="icono-nav"> Carrito (<span id="contador-carrito">0</span>)</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h2>Dale a tu piel la luminosidad que necesita con estos productos</h2>
+            <p>En DayaMel-Skincare vendemos productos de buena calidad para el cuidado de tu piel y luzcas 
+                una piel suave e hidratada. Nuestros productos están diseñados para resaltar tu belleza natural 
+                con ingredientes orgánicos y delicados.</p>
+            <p>Descubre nuestra nueva línea de sérums y cremas hidratantes con tonos lavanda para una 
+                relajación total.</p>
+            
+            <a href="productos.html" class="boton-accion">Ver Catálogo Completo</a>
+        </section>
+
+        <section id="contacto" class="contacto">
+            <h2>Contáctanos</h2>
+            <form id="formulario-contacto" class="formulario">
+                <fieldset>
+                    <legend>Déjanos tu mensaje</legend>
+                    
+                    <div class="contenedor-campos">
+                        <div class="campo">
+                            <label for="nombre">Nombre:</label>
+                            <input type="text" id="nombre" class="input-text" placeholder="Tu nombre" required>
+                        </div>
+                        
+                        <div class="campo">
+                            <label for="correo">Correo:</label>
+                            <input type="email" id="correo" class="input-text" placeholder="tu@correo.com" required>
+                        </div>
+                        
+                        <div class="campo campo-completo">
+                            <label for="mensaje">Mensaje:</label>
+                            <textarea id="mensaje" class="input-text mensaje" placeholder="Cuéntanos qué necesita tu piel" required></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="enviar">
+                        <button type="submit" class="boton boton-formulario">Enviar Mensaje</button>
+                    </div>
+                </fieldset>
+            </form>
+        </section>
+    </main>
+
+    <div id="modal-carrito" class="modal">
+        <div class="contenido-modal">
+            <span class="cerrar-modal" id="cerrar-carrito">&times;</span>
+            <h2>Tu Carrito de Compras</h2>
+            <div id="items-carrito">
+                <p class="carrito-vacio">Tu carrito está vacío.</p>
+            </div>
+            <div class="total-carrito">
+                <h3>Total: $<span id="precio-total">0.00</span></h3>
+            </div>
+            <button id="ir-a-pagar" class="boton-pagar-bloque" disabled>Proceder al Pago</button>
+        </div>
+    </div>
+
+    <div id="modal-pago" class="modal">
+        <div class="contenido-modal">
+            <span class="cerrar-modal" id="cerrar-pago">&times;</span>
+            <h2>Pasarela de Pago Segura</h2>
+            <p class="subtitulo-pago">DayaMel-Skincare Checkout</p>
+            <div class="resumen-pago">
+                <p>Monto total a transferir: <strong>$<span id="monto-checkout">0.00</span></strong></p>
+            </div>
+            <form id="formulario-pago" class="formulario-pago-tarjeta">
+                <label class="etiqueta-pago">Tipo de Tarjeta</label>
+                <div class="opciones-tarjeta">
+                    <label><input type="radio" name="tipo_tarjeta" value="credito" checked> Crédito</label>
+                    <label><input type="radio" name="tipo_tarjeta" value="debito"> Débito</label>
+                </div>
+                <label class="etiqueta-pago">Nombre del Titular</label>
+                <input type="text" placeholder="Como aparece en la tarjeta" required>
+                <label class="etiqueta-pago">Número de Tarjeta</label>
+                <input type="text" placeholder="XXXX XXXX XXXX XXXX" maxlength="19" required>
+                <div class="fila-formulario">
+                    <div>
+                        <label class="etiqueta-pago">Fecha de Vencimiento</label>
+                        <input type="text" placeholder="MM/AA" maxlength="5" required>
+                    </div>
+                    <div>
+                        <label class="etiqueta-pago">Código CVC / CVV</label>
+                        <input type="password" placeholder="123" maxlength="4" required>
+                    </div>
+                </div>
+                <button type="submit" class="boton-finalizar-pago">Confirmar y Pagar</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p> © 2026 DayaMel Skincare</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
